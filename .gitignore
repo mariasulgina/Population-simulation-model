@@ -1,0 +1,9 @@
+.DS_Store
+.idea/
+.vscode/
+*.user
+*.suo
+**/bin/
+**/obj/
+.ipynb_checkpoints/
+OutputFiles/
