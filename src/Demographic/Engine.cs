@@ -4,6 +4,7 @@ public class Engine : IEngine
 {
     private List<Person>? PersonCollection { get; set; }
     private List<Person>? NewbornsThisYear { get; set; }
+    private double BirthRateFactor { get; set; }
     private const double PeoplePerPerson = 100_000.0;
     private const int ScaleFactor = 1;
     public int Year { get; private set; }
@@ -29,6 +30,10 @@ public class Engine : IEngine
         for (int currentYear = Year; currentYear <= EndYear; currentYear++)
         {
             Year = currentYear;
+
+            int adultMen = alivePersons.Count(p => p.Gender == Gender.Men && p.Age >= 18 && p.Age <= 45);
+            int adultWomen = alivePersons.Count(p => p.Gender == Gender.Women && p.Age >= 18 && p.Age <= 45);
+            BirthRateFactor = adultWomen == 0 ? 0 : Math.Min(1.0, adultMen / (double)adultWomen);
 
             YearTick?.Invoke(this, new YearTickEventArgs(Year)); //вдруг никто не подписан 
 
@@ -96,6 +101,9 @@ public class Engine : IEngine
 
     private void OnChildBirth(object? sender, ChildBirthEventArgs e)
     {
+        if (BirthRateFactor == 0 || !ProbabilityCalculator.IsEventHappened(BirthRateFactor))
+            return;
+
         var child = new Person(e.Gender, e.Year, this);
         NewbornsThisYear!.Add(child);
 
