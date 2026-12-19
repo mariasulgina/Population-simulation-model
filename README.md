@@ -56,7 +56,7 @@ dotnet run --project src/Demographic.Exec/Demographic.Exec.csproj -- \
 python3 -m pip install notebook pandas numpy matplotlib scipy
 ```
 
-Откройте ноутбук из каталога `DemographicGraphics/`. В ячейке запуска приложения записаны абсолютные пути к проекту, двум входным CSV и каталогу результатов. Перед запуском на своей машине укажите путь к `src/Demographic.Exec/Demographic.Exec.csproj`, файлам в `DemographicGraphics/` и каталогу для результатов. Затем выполните ячейки по порядку. Две ячейки перед запуском модели читают и перезаписывают входные CSV, сохраняя заголовки таблиц.
+Откройте `DemographicGraphics/ModelSimulation.ipynb` из каталога репозитория и выполните ячейки по порядку. Ноутбук находит корень проекта по `PopulationSimulation.sln`, запускает проект из `src/` и читает сценарные CSV из `DemographicGraphics/`. Две ячейки перед запуском модели читают и перезаписывают эти CSV, сохраняя заголовки таблиц. Результаты записываются в `OutputFiles/`.
 
 ## Как работает модель
 
