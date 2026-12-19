@@ -48,6 +48,27 @@ dotnet run --project src/Demographic.Exec/Demographic.Exec.csproj -- \
 | `age_groups_male_final.csv` | Численность мужчин по возрастным группам в конце моделирования. |
 | `age_groups_female_final.csv` | Численность женщин по возрастным группам в конце моделирования. |
 
+## Запуск в Docker
+
+Для запуска консольной модели без установки .NET на компьютере нужен запущенный Docker. Из корня репозитория выполните:
+
+```bash
+docker build -t population-simulation .
+mkdir -p OutputFiles
+docker run --rm --user "$(id -u):$(id -g)" \
+  --mount "type=bind,source=$(pwd)/DemographicGraphics,target=/data,readonly" \
+  --mount "type=bind,source=$(pwd)/OutputFiles,target=/output" \
+  population-simulation \
+  --initialAge /data/InitialAge.csv \
+  --deathRules /data/DeathRules.csv \
+  --startYear 1970 \
+  --endYear 2021 \
+  --population 130079210 \
+  --output /output
+```
+
+Эта команда использует сценарные CSV из `DemographicGraphics/`; пять выходных CSV появятся в `OutputFiles/` на компьютере. Чтобы запустить базовый набор, замените в первом `--mount` `$(pwd)/DemographicGraphics` на `$(pwd)`. Dockerfile собирает приложение в образе SDK .NET 10 и запускает его в образе Runtime .NET 10; ноутбук с графиками запускается отдельно на компьютере.
+
 ## Ноутбук с графиками
 
 Для запуска `DemographicGraphics/ModelSimulation.ipynb` нужны Python 3, Jupyter Notebook, `pandas`, `numpy`, `matplotlib` и `scipy`. Установить их можно командой:

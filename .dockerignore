@@ -1,0 +1,5 @@
+.git/
+**/bin/
+**/obj/
+OutputFiles/
+.DS_Store
